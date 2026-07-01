@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Think & Grow Rich — 13-Week Tracker</title>
+<meta name="theme-color" content="#1a1a2e" id="themeColorMeta">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TGR">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0f0f1a;
+    --surface: #1a1a2e;
+    --card: #16213e;
+    --border: #2a2a4a;
+    --gold: #f4c14f;
+    --gold-dim: #c49a2e;
+    --gold-glow: rgba(244,193,79,0.15);
+    --text: #e8e8f0;
+    --text-dim: #8888aa;
+    --green: #4ade80;
+    --green-dim: rgba(74,222,128,0.15);
+    --accent: #7c6af7;
+    --accent-dim: rgba(124,106,247,0.15);
+    --header-bg1: #1a1a2e;
+    --header-bg2: #16213e;
+    --radius: 14px;
+  }
+
+  html.light {
+    --bg: #f5f4ef;
+    --surface: #ffffff;
+    --card: #fafaf7;
+    --border: #e0ddd5;
+    --gold: #b8860b;
+    --gold-dim: #9a7209;
+    --gold-glow: rgba(184,134,11,0.1);
+    --text: #1a1810;
+    --text-dim: #7a7060;
+    --green: #1a7a40;
+    --green-dim: rgba(26,122,64,0.12);
+    --accent: #5a50cc;
+    --accent-dim: rgba(90,80,204,0.1);
+    --header-bg1: #fffef8;
+    --header-bg2: #f5f0e0;
+  }
+
+  *, *::before, *::after { transition: background-color 0.25s, border-color 0.25s, color 0.25s; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* HEADER */
+  .app-header {
+    background: linear-gradient(135deg, var(--header-bg1) 0%, var(--header-bg2) 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 16px 16px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .app-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .app-header p {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* PROGRESS BAR */
+  .overall-progress {
+    margin: 16px 16px 0;
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+  .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .progress-label { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+  .progress-pct { font-size: 0.9rem; font-weight: 600; color: var(--gold); }
+  .progress-bar-track { background: var(--border); border-radius: 99px; height: 6px; }
+  .progress-bar-fill { background: linear-gradient(90deg, var(--gold-dim), var(--gold)); border-radius: 99px; height: 6px; transition: width 0.6s ease; }
+  .progress-stats { display: flex; gap: 16px; margin-top: 12px; }
+  .stat-item { flex: 1; text-align: center; }
+  .stat-num { font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+  .stat-lbl { font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+
+  /* WEEK SELECTOR */
+  .week-scroll { overflow-x: auto; padding: 14px 16px 0; display: flex; gap: 8px; scrollbar-width: none; }
+  .week-scroll::-webkit-scrollbar { display: none; }
+  .week-btn {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .week-btn.active { background: var(--gold); color: #0f0f1a; border-color: var(--gold); font-weight: 700; }
+  .week-btn.done { border-color: var(--green); color: var(--green); }
+
+  /* WEEK CARD */
+  .week-container { padding: 14px 16px 0; }
+  .week-header {
+    background: linear-gradient(135deg, var(--card), var(--surface));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .week-tag { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .week-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--text); line-height: 1.3; }
+  .week-subtitle { font-size: 0.78rem; color: var(--text-dim); margin-top: 6px; line-height: 1.5; }
+  .week-reflection {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--accent-dim);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.78rem;
+    color: #b0a8ff;
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .week-reflection strong { color: var(--accent); font-style: normal; }
+
+  /* DAY CARDS */
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .day-card.completed { border-color: rgba(74,222,128,0.4); }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-num {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700; color: var(--text-dim);
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .day-card.completed .day-num { background: var(--green-dim); color: var(--green); }
+  .day-info { flex: 1; }
+  .day-label { font-size: 0.72rem; color: var(--text-dim); }
+  .day-theme { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+  .day-check { font-size: 1.2rem; transition: all 0.2s; }
+  .chevron { font-size: 0.7rem; color: var(--text-dim); transition: transform 0.2s; }
+  .day-card.open .chevron { transform: rotate(90deg); }
+
+  .day-body { display: none; padding: 0 14px 14px; }
+  .day-card.open .day-body { display: block; }
+
+  .task-list { list-style: none; margin-bottom: 10px; }
+  .task-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  .task-item:last-child { border-bottom: none; }
+  .task-check {
+    width: 20px; height: 20px; border-radius: 6px;
+    border: 2px solid var(--border);
+    cursor: pointer; flex-shrink: 0; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; background: transparent;
+    font-size: 0.7rem;
+  }
+  .task-check.checked { background: var(--green); border-color: var(--green); }
+  .task-text { flex: 1; color: var(--text); }
+  .task-text.done { color: var(--text-dim); text-decoration: line-through; }
+
+  /* JOURNAL */
+  .journal-label {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-dim); margin-bottom: 6px; margin-top: 10px;
+  }
+  .journal-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    resize: none;
+    min-height: 70px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .journal-input:focus { border-color: var(--gold-dim); }
+  .journal-input::placeholder { color: var(--text-dim); }
+
+  .complete-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--green-dim);
+    border: 1px solid rgba(74,222,128,0.3);
+    border-radius: 10px;
+    color: var(--green);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .complete-btn:hover { background: rgba(74,222,128,0.25); }
+  .complete-btn.done { background: var(--green-dim); color: var(--green); }
+
+  /* STREAK BADGE */
+  .streak-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-glow);
+    border: 1px solid rgba(244,193,79,0.3);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin: 12px 16px 0;
+  }
+  .streak-icon { font-size: 1.3rem; }
+  .streak-text { font-size: 0.8rem; color: var(--gold); font-weight: 600; }
+  .streak-sub { font-size: 0.7rem; color: var(--text-dim); margin-top: 1px; }
+
+  /* GOAL SETUP SCREEN */
+  .goal-screen {
+    position: fixed; inset: 0; z-index: 200;
+    background: var(--bg);
+    overflow-y: auto;
+    padding: 0 0 40px;
+  }
+  .goal-screen-header {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 16px 20px;
+    text-align: center;
+  }
+  .goal-screen-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+  }
+  .goal-screen-header p {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .goal-form { padding: 20px 16px; display: flex; flex-direction: column; gap: 18px; }
+  .goal-field label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .goal-field .field-hint {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .goal-field textarea, .goal-field input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .goal-field textarea:focus, .goal-field input:focus { border-color: var(--gold-dim); }
+  .goal-field textarea::placeholder, .goal-field input::placeholder { color: var(--text-dim); }
+  .goal-submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+    border: none;
+    border-radius: 12px;
+    color: #0f0f1a;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  /* GOAL BANNER (shown in each day's journal) */
+  .goal-banner {
+    background: var(--gold-glow);
+    border: 1px solid rgba(244,193,79,0.25);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .goal-banner-title {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .goal-banner-text {
+    font-size: 0.8rem;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .goal-banner-row { margin-bottom: 3px; }
+  .goal-banner-row span { color: var(--text-dim); font-size: 0.72rem; }
+
+  /* GOAL VIEW in header */
+  .goal-pill {
+    margin: 8px 16px 0;
+    background: var(--gold-glow);
+    border: 1px solid rgba(244,193,79,0.2);
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .goal-pill-icon { font-size: 1rem; }
+  .goal-pill-text { flex: 1; font-size: 0.78rem; color: var(--text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .goal-pill-edit { font-size: 0.65rem; color: var(--gold); white-space: nowrap; }
+
+  /* THEME TOGGLE */
+  .theme-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 5px 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: all 0.2s;
+  }
+  .theme-toggle:hover { border-color: var(--gold); }
+
+  /* RESET */
+  .reset-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 8px 20px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { border-color: #ff6b6b; color: #ff6b6b; }
+</style>
+</head>
+<body>
+
+<!-- GOAL SETUP SCREEN -->
+<div class="goal-screen" id="goalScreen">
+  <div class="goal-screen-header" style="position:relative;">
+    <button class="theme-toggle" id="themeToggleGoal" onclick="toggleTheme()" title="Toggle light/dark mode" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);">🌙</button>
+    <h1>🎯 Think &amp; Grow Rich</h1>
+    <p>Bago tayo magsimula, isulat muna ang iyong <strong style="color:var(--gold)">tiyak na hangarin</strong>.<br>Ito ang magiging pundasyon ng lahat ng 13 linggo.</p>
+  </div>
+  <div class="goal-form">
+    <div class="goal-field">
+      <label>🎯 Ang Iyong Goal</label>
+      <div class="field-hint">Maging tiyak — anong eksakto ang gusto mong makamit? (halimbawa: "Maabot ang posisyon na Line Leader bago mag-Disyembre 2025")</div>
+      <textarea id="gGoal" rows="3" placeholder="Isulat ang iyong tiyak na goal dito..."></textarea>
+    </div>
+    <div class="goal-field">
+      <label>📅 Target Date</label>
+      <div class="field-hint">Kailan mo ito maabot? Maglagay ng tiyak na petsa.</div>
+      <input type="text" id="gDate" placeholder="Halimbawa: Disyembre 31, 2025">
+    </div>
+    <div class="goal-field">
+      <label>❤️ Ang Iyong "Bakit"</label>
+      <div class="field-hint">Bakit importanteng maabot ang goal na ito? Sino ang mababago ng buhay? Ito ang magpapanatili sa'yo kahit mahirap.</div>
+      <textarea id="gWhy" rows="3" placeholder="Isulat kung bakit gusto mong maabot ito..."></textarea>
+    </div>
+    <div class="goal-field">
+      <label>💬 Personal na Affirmation</label>
+      <div class="field-hint">Isulat ito sa present tense — parang nangyari na. Ito ang uulitin mo sa sarili araw-araw.</div>
+      <textarea id="gAffirm" rows="2" placeholder="Halimbawa: Ako ay isang matagumpay na... na kumikita ng... at nagbibigay ng magandang buhay sa aking pamilya."></textarea>
+    </div>
+    <button class="goal-submit-btn" onclick="saveGoal()">✨ Simulan ang 13-Week Journey</button>
+  </div>
+</div>
+
+<div class="app-header" style="position:sticky;top:0;z-index:100;">
+  <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode">🌙</button>
+  <h1>Think &amp; Grow Rich</h1>
+  <p>13-Week Personal Development Program</p>
+</div>
+
+<div class="goal-pill" id="goalPill" onclick="editGoal()" style="display:none">
+  <div class="goal-pill-icon">🎯</div>
+  <div class="goal-pill-text" id="goalPillText">—</div>
+  <div class="goal-pill-edit">i-edit ✏️</div>
+</div>
+
+<div class="overall-progress">
+  <div class="progress-header">
+    <span class="progress-label">Overall Progress</span>
+    <span class="progress-pct" id="overallPct">0%</span>
+  </div>
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="overallBar" style="width:0%"></div>
+  </div>
+  <div class="progress-stats">
+    <div class="stat-item"><div class="stat-num" id="daysCompleted">0</div><div class="stat-lbl">Days Done</div></div>
+    <div class="stat-item"><div class="stat-num" id="tasksCompleted">0</div><div class="stat-lbl">Tasks Done</div></div>
+    <div class="stat-item"><div class="stat-num" id="weeksCompleted">0</div><div class="stat-lbl">Weeks Done</div></div>
+  </div>
+</div>
+
+<div class="streak-bar">
+  <div class="streak-icon">🔥</div>
+  <div>
+    <div class="streak-text" id="streakText">0-day streak</div>
+    <div class="streak-sub" id="streakSub">Magsimula na tayo ngayon!</div>
+  </div>
+</div>
+
+<div class="week-scroll" id="weekTabs"></div>
+<div class="week-container" id="weekContent"></div>
+
+<button class="reset-btn" onclick="confirmReset()">🗑 I-reset ang lahat ng data</button>
+
+<script>
+function toggleTheme() {
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('tgr_theme', isLight ? 'light' : 'dark');
+  const icon = isLight ? '☀️' : '🌙';
+  document.getElementById('themeToggle').textContent = icon;
+  document.getElementById('themeToggleGoal').textContent = icon;
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', isLight ? '#f5f4ef' : '#1a1a2e');
+}
+
+const WEEKS = [
+  {
+    principle: "Definite Desire",
+    title: "Tiyak na Hangarin",
+    concept: "Hindi sapat ang 'gusto kong yumaman.' Kailangan tiyak — magkano, kailan, bakit.",
+    reflection: "Kung sigurado kang hindi ka mabibigo, ano ang gagawin mo ngayong taon?",
+    days: [
+      { theme: "Tukuyin ang Goal", tasks: ["Isulat ang eksaktong gusto mong makamit sa isang papel", "Itakda ang petsa ng target (buwan at taon)", "Sabihin ito ng malakas sa harap ng salamin"] },
+      { theme: "Bakit Mo Ito Gusto?", tasks: ["Isulat ang 5 dahilan kung bakit importanteng makamit ito", "Pag-isipan: sino ang mababago ng buhay kapag nagtagumpay ka?", "I-visualize ang buhay mo 3 taon pagkatapos"] },
+      { theme: "Gawing Konkr<br>eto", tasks: ["Hatiin ang goal sa 3 malaking milestone", "Isulat ang unang milestone — anong kailangan mo para marating ito?", "Ipagbigay-alam sa isang taong pinagkakatiwalaan mo ang goal mo"] },
+      { theme: "Pagpapatibay", tasks: ["Gumawa ng goal card (index card o sticky note)", "I-lagay sa lugar na makikita mo araw-araw (salamin, wallet)", "Basahin ito nang malakas umaga at gabi"] },
+      { theme: "Obserbahan ang Sarili", tasks: ["Kapag nagisip ka ng negative thought, sumulat ng counter-statement", "Ilang beses mo naisip ang goal mo ngayong araw?", "Anong hadlang ang nakikita mo? Isulat at hanapin ang solusyon"] },
+      { theme: "Ikaw vs. Goal", tasks: ["Suriin: Anong kasanayan ang mayroon ka na na makakatulong sa goal?", "Anong kasanayan ang kailangan mo pang paunlarin?", "Magbasa ng 15 minuto tungkol sa topic na konektado sa goal mo"] },
+      { theme: "Pagbabalik-tanaw", tasks: ["I-review ang Week 1 entries mo", "Isulat ang reflection question sa journal", "Magdesisyon: Palakasin pa ba ang goal o ayusin ang wording nito?"] }
+    ]
+  },
+  {
+    principle: "Faith",
+    title: "Paniniwala sa Sarili",
+    concept: "Ang paniniwala na kaya mo ay hindi basta positivity — nabubuo ito sa maliliit na patunay sa sarili.",
+    reflection: "Anong dating karanasan ang nagpapatunay na may kakayahan ka talagang umangat?",
+    days: [
+      { theme: "Dating Tagumpay", tasks: ["Isulat ang 5 tagumpay mo sa nakalipas — kahit maliit", "Para sa bawat isa, tanungin: Anong nagawa ko para mangyari ito?", "Basahin ito at hayaan ang sarili mong maramdaman ang pride"] },
+      { theme: "Ang Paniniwala Bilang Gawi", tasks: ["Bago matulog, sabihin: 'Kaya ko ito dahil nagawa ko na ang mas mahirap'", "Tukuyin ang isang bagay na dati mong inakala na impossible na nagawa mo", "Isulat: Bakit posible ang goal ko?"] },
+      { theme: "Micro-Evidence", tasks: ["Gawin ang isang maliit na hakbang patungo sa goal ngayon (10 min lang)", "Isulat ang ginawa mo at kung paano ito nakakonekta sa malaking goal", "Ipagdiwang — kahit maliit ang tagumpay, celebrate mo ito"] },
+      { theme: "Palakasin ang Sarili", tasks: ["Gumawa ng 'Evidence List' — lahat ng patunay na kaya mo", "Kapag may negative thought: 'Saan ang patunay na hindi ko kaya?'", "Kausapin ang sarili mo tulad ng pagkakausap mo sa pinakamahalagang kaibigan mo"] },
+      { theme: "Fear vs. Faith", tasks: ["Isulat ang pinakamalalim mong takot na konektado sa goal", "Para sa bawat takot, isulat ang worst case at best case scenario", "Tanungin: Kung nangyari ang worst case, makakabawi pa rin ba ako?"] },
+      { theme: "Role Model", tasks: ["Maghanap ng isang tao na nagmula sa pareho mong sitwasyon at nagtagumpay", "Ano ang ginawa nila na puwede mong gawin din?", "Basahin ang kanilang story ng 15 minuto"] },
+      { theme: "Week 2 Review", tasks: ["Suriin: Lumalakas ba ang paniniwala ko sa sarili?", "Isulat ang reflection question sa journal", "Anong fear ang kailangan ko pang harapin?"] }
+    ]
+  },
+  {
+    principle: "Autosuggestion",
+    title: "Pag-iimpluwensya sa Sariling Isipan",
+    concept: "Ang paulit-ulit na sinasabi mo sa sarili — kahit hindi pa pinaniniwalaan — unti-unting nagiging subconscious.",
+    reflection: "Anong negative na self-talk ang kailangan mong palitan ngayong linggo?",
+    days: [
+      { theme: "Affirmation Card", tasks: ["Gumawa ng affirmation na parang nangyari na ang goal (present tense)", "Basahin ito ng malakas umaga at gabi — may emosyon", "Isulat 10x sa notebook para tumiim sa isip"] },
+      { theme: "Visualization", tasks: ["Maglaan ng 5 minuto: isara ang mata at isipin ang buhay pagkatapos maabot ang goal", "Gamitin ang 5 senses — ano ang naririnig, nararamdaman, naabot?", "Isulat ang detalye ng vision mo"] },
+      { theme: "Negative to Positive", tasks: ["Bantayan ang self-talk mo ngayon. Sumulat ng 3 negative phrases na sinabi mo sa sarili", "Palitan ang bawat isa ng positive counter-statement", "Kapag lumabas ang negative, sabihin: 'Cancel. Ang totoo ay...'"] },
+      { theme: "Morning Ritual", tasks: ["Gumawa ng 5-minutong morning script na binabasa bago lumabas ng kwarto", "Isama ang goal, affirmation, at tatlong bagay na nagpapasalamat ka", "Gawin ito 7 araw nang walang miss"] },
+      { theme: "Identity Shift", tasks: ["Isulat: 'Ako ay isang tao na...' at kumpletuhin ng 10 positibong pahayag", "Piliin ang isang pahayag at gamitin bilang mantra ngayon", "Tanungin: Paano kumilos ang taong ito sa araw-araw?"] },
+      { theme: "Environmental Cues", tasks: ["Maglagay ng visual reminder ng goal sa 3 lugar (lock screen, mirror, desk)", "Bawat makita mo ito, pause ng 10 segundo at i-visualize ang goal", "Anong environment ang nagpapalayo sa'yo sa goal? Baguhin ng isang bagay"] },
+      { theme: "Week 3 Review", tasks: ["Sinusunod mo ba ang morning ritual? Rate mo ang sarili (1-10)", "Isulat ang reflection question sa journal", "Anong autosuggestion ang pinaka-epektibo sa'yo ngayon?"] }
+    ]
+  },
+  {
+    principle: "Specialized Knowledge",
+    title: "Dalubhasang Kaalaman",
+    concept: "General knowledge lang hindi sapat. Kailangan ng specific na skill na may demand — at patuloy na pinauunlad.",
+    reflection: "Anong kaalaman ang meron ang mga nasa posisyon na gusto mong marating na wala pa sa'yo?",
+    days: [
+      { theme: "Skill Audit", tasks: ["Isulat ang top 3 skills na kailangan para sa goal mo", "Para sa bawat skill, rate ang sarili mo (1-10) kung saan ka ngayon", "Piliin ang pinakamahalagang skill na pauunlarin ngayong linggo"] },
+      { theme: "Learning Source", tasks: ["Hanapin ang pinakamahusay na resource para sa chosen skill (libro, course, mentor)", "Maglaan ng 30 minuto ngayon para magsimula", "Isulat ang 3 pangunahing bagay na natutuhan mo ngayon"] },
+      { theme: "Apply Agad", tasks: ["Gamitin ang natutunan kahapon sa totoong sitwasyon ngayon", "Kahit maliit — ang application ang nagpapatibay ng kaalaman", "Ano ang nangyari? Anong gumagana? Anong kailangan pang ayusin?"] },
+      { theme: "Find a Mentor", tasks: ["Sino ang pinaka-dalubhasa sa skill na gusto mong paunlarin?", "Maghanap ng paraan para matuto mula sa kanila (book, podcast, direct)", "Isulat ang 3 tanong na gusto mong itanong sa isang mentor"] },
+      { theme: "Deep Practice", tasks: ["30 minuto ng focused learning — walang distraction, phone away", "Gawin ang pinakamahirap na bahagi ng skill na ito", "Isulat ang pinakamahirap na part at kung paano mo sinubok harapin"] },
+      { theme: "Teach It Back", tasks: ["Ipaliwanag sa ibang tao (o sa sarili mo) ang natutunan mo ngayong linggo", "Kung hindi mo ito mapaliwanag nang simple, hindi mo pa ito tunay na nauunawaan", "Sumulat ng 1 paragrapho na nagpapaliwanag ng konsepto sa sariling salita"] },
+      { theme: "Week 4 Review", tasks: ["Gaano ka na ka-advance sa skill na ito? (1-10)", "Isulat ang reflection question sa journal", "Anong susunod na skills ang kailangan mong pag-aralan?"] }
+    ]
+  },
+  {
+    principle: "Imagination",
+    title: "Imahinasyon",
+    concept: "Lahat ng bagay na nilikha ng tao ay nagsimula bilang isip. Gamitin ang imahinasyon para makabuo ng bagong paraan.",
+    reflection: "Anong problema sa trabaho o buhay mo ang puwede mong lapitan sa bagong paraan?",
+    days: [
+      { theme: "Brainstorm Mode", tasks: ["Isulat ang isang problema na gusto mong solusyunan", "Maglabas ng 10 ideya sa loob ng 10 minuto — walang masamang ideya", "Piliin ang 2 pinaka-interesanteng ideya at palawakin"] },
+      { theme: "Baguhin ang Perspektibo", tasks: ["Tingnan ang isang sitwasyon mula sa mata ng ibang tao", "Paano mo ito risolusyunan kung ikaw ay bata? Kung ikaw ay expert?", "Isulat ang pinaka-unusual na approach na isipin mo"] },
+      { theme: "Combine Ideas", tasks: ["Kumuha ng 2 magkaibang ideya at i-combine para gumawa ng bago", "Halimbawa: Ano ang mangyayari kung isasama mo ang X at Y?", "Isulat ang resulta — kahit baliw, isulat mo pa rin"] },
+      { theme: "Creative Input", tasks: ["Basahin o panoorin ng 20 minuto ang isang topic na HINDI konektado sa goal mo", "Pag-isipan: Paano ko ito ma-a-apply sa goal ko?", "Madalas ang best ideas ay galing sa cross-pollination ng iba't ibang field"] },
+      { theme: "Visualization Lab", tasks: ["Gumawa ng vision board (digital o physical) ng pinagsama-samang goal mo", "Isulat ang isang 'future self letter' mula sa 3-taong future mo", "Basahin ito ng malakas at maramdaman ang lahat"] },
+      { theme: "Idea Journal", tasks: ["Simulan ang isang dedicated 'Ideas Notebook' (app o papel)", "Isulat ang lahat ng ideya na dumating sa'yo ngayon, kahit random", "Walang pag-filter — ang layunin ay volume, hindi quality pa ngayon"] },
+      { theme: "Week 5 Review", tasks: ["Alin sa mga ideya mo ngayong linggo ang pinakakapana-panabik?", "Isulat ang reflection question sa journal", "Anong ideya ang gusto mong i-pursue pa?"] }
+    ]
+  },
+  {
+    principle: "Organized Planning",
+    title: "Maayos na Pagpaplano",
+    concept: "Ang desire na walang plano ay panaginip lang. Kailangan ng tiyak na hakbang papunta sa goal.",
+    reflection: "Kung mabibigo ang Plan A, ano ang Plan B mo?",
+    days: [
+      { theme: "Goal Breakdown", tasks: ["Hatiin ang malaking goal sa 4 quarterly milestones", "Para sa bawat quarter, tukuyin ang pinaka-importanteng aksyon", "Itanong sa sarili: Ano ang dapat makuha sa loob ng 90 araw?"] },
+      { theme: "Weekly Blueprint", tasks: ["Gumawa ng weekly schedule na may dedicated time para sa goal", "Tukuyin ang 3 highest-leverage na gawain bawat linggo", "I-block ang oras sa kalendaryo — tratuhin bilang appointment"] },
+      { theme: "Daily Top 3", tasks: ["Bawat umaga, isulat ang Top 3 tasks na DAPAT magawa ngayon", "Unahin ang pinakamahirap sa tatlo (eat the frog)", "Sa gabi, i-check kung nagawa lahat at bakit o bakit hindi"] },
+      { theme: "Obstacle Planning", tasks: ["Isulat ang 5 pinakaposibleng hadlang sa goal mo", "Para sa bawat isa, magplano ng 'kung ganito ang mangyayari, ito ang gagawin ko'", "Pre-solve ang mga problema bago pa mangyari"] },
+      { theme: "Resource Inventory", tasks: ["Anong resources na mayroon ka na ngayon (oras, pera, skills, koneksyon)?", "Anong resources ang kulang? Paano mo makukuha ang mga ito?", "Makipag-ugnayan sa isang tao na may resource na kailangan mo"] },
+      { theme: "Plan Review", tasks: ["I-review ang plano mo — may gaps ba? May hindi realistic?", "Baguhin ang hindi gumagana, huwag ipagpatuloy ang broken plan", "Itanong: Ano ang PINAKAMALIIT na aksyon na may pinakamalaking impact?"] },
+      { theme: "Week 6 Review", tasks: ["Gaano ka-organized ngayon kumpara sa simula? (1-10)", "Isulat ang reflection question sa journal", "Anong habit ng planning ang gusto mong i-maintain?"] }
+    ]
+  },
+  {
+    principle: "Decision",
+    title: "Pagpapasya",
+    concept: "Ang mga matagumpay ay mabilis magdesisyon at mabagal magbago ng isip. Ang pag-aatubili ay isa sa dahilan ng kabiguan.",
+    reflection: "Anong desisyon ang ipinagpapaliban mo na dapat nang gawin?",
+    days: [
+      { theme: "Decide Ngayon", tasks: ["Tukuyin ang isang bagay na pinagdadalawang-isipan mo nang matagal", "Magdesisyon ngayon — piliin ang opsyon at isulat ang mga dahilan", "Ipaalam ang desisyon sa mga kinauukulan at simulan ang aksyon"] },
+      { theme: "Time Limit sa Decisions", tasks: ["Para sa lahat ng desisyon ngayon, limitahan ang pag-iisip sa 1 oras maximum", "Piliin ang 70% na solusyon na puwedeng ayusin — kaysa 100% na hindi nangyayari", "Isulat: Mas masama ba ang walang desisyon kaysa maling desisyon?"] },
+      { theme: "Cut the Noise", tasks: ["Tukuyin ang 3 taong madalas mong kinukunsulta sa mga desisyon", "Suriin: Tumutulong ba sila talaga o nagdudulot ng pagdududa?", "Para sa isang desisyon ngayon, huwag kumonsulta — desisyon mo lang"] },
+      { theme: "Commit Fully", tasks: ["Pumili ng isang desisyon na ginawa mo at i-commit nang 100%", "Alisin ang mental loophole ng 'baka sakali'", "Isulat ang pangako sa sarili at ang consequences ng hindi pagsunod"] },
+      { theme: "Learn from Past Decisions", tasks: ["Isulat ang 3 desisyon na nagsisi ka dahil huli ang paggawa", "Anong pattern ang makikita mo? Bakit ka nag-aatubili?", "Para sa bawat isa, ano ang sana'y ginawa mo agad?"] },
+      { theme: "Decisive Mindset", tasks: ["Buong araw ngayon: magdesisyon nang mabilis sa lahat ng bagay, kahit maliit", "Mula pagkain hanggang sa trabaho — walang pag-aatubili", "Pansinin: Mas maayos ba ang araw kapag decisive ka?"] },
+      { theme: "Week 7 Review", tasks: ["Anong pinakamagandang desisyon ang ginawa mo ngayong linggo?", "Isulat ang reflection question sa journal", "Mas mabilis ka na bang nagdedesisyon kaysa dati?"] }
+    ]
+  },
+  {
+    principle: "Persistence",
+    title: "Pagtitiyaga",
+    concept: "Ang persistence ang nagbubukod sa mga nagtagumpay mula sa mga sumuko bago pa dumating ang resulta.",
+    reflection: "Saan ka dati sumuko nang masyadong maaga? Ano ang matututunan mo dito?",
+    days: [
+      { theme: "Streak Tracker", tasks: ["Simulan ang isang streak ngayon — isang gawain na gagawin mo araw-araw", "I-mark ito sa calendar o app — huwag putulin ang chain", "Bakit ito importante sa'yo? Isulat ang sagot"] },
+      { theme: "Balik sa Simula", tasks: ["Balikan ang dahilan kung bakit ka nagsimula (Week 1 journal)", "Basahin ito nang malakas kapag gusto mong sumuko", "Isulat ang 'Never Quit' reminder sa isang maliit na papel"] },
+      { theme: "Accountability Partner", tasks: ["Tukuyin ang isang tao na magtatanong sa'yo tungkol sa progress linggu-linggo", "Makipag-usap sa kanila ngayon at ipaliwanag ang goal mo", "Itakda ang regular na check-in (tuwing Linggo o Lunes)"] },
+      { theme: "Small Wins", tasks: ["Tukuyin ang 3 maliliit na panalo ngayong linggo, kahit gaano kaliit", "I-celebrate ito — ang celebration ay nagpapatibay ng positive loop", "Isulat: Paano ba ang mabuting feeling ng progress?"] },
+      { theme: "Handle Setbacks", tasks: ["Isulat ang isang setback na naranasan mo ngayong linggo", "Anong leksyon ang natutuhan? Paano ito magiging stepping stone?", "Tanungin: May talagang failed ba o learning experience lang ito?"] },
+      { theme: "Marathon Mindset", tasks: ["Basahin ang isang kwento ng isang tao na nagtiyaga nang matagal bago nagtagumpay", "Isulat ang pinaka-nakakaantig na lesson mula sa kwento", "Ikumpara: Gaano ka pa katagal kailangan mong magtiyaga?"] },
+      { theme: "Week 8 Review", tasks: ["Ilang araw ang streak mo ngayon?", "Isulat ang reflection question sa journal", "Ano ang pinakamahirap na sandali ngayong linggo at paano mo nalampasan?"] }
+    ]
+  },
+  {
+    principle: "Mastermind",
+    title: "Kapangyarihan ng Grupo",
+    concept: "Walang taong nagtagumpay nang mag-isa. Ang pagsasama ng magkakaibang isipan para sa parehong layunin ay lumilikha ng lakas.",
+    reflection: "Sino sa paligid mo ang nagtutulak sa'yo papataas, at sino ang humihila pababa?",
+    days: [
+      { theme: "Suriin ang Network", tasks: ["Isulat ang 10 pinaka-malapit sa'yong tao", "Para sa bawat isa: Nagbibigay ba sila ng energy o kumukuha ng energy?", "Tukuyin kung sino ang kailangan mong mas pagtuunan ng oras"] },
+      { theme: "Hanapin ang Grupo", tasks: ["Maghanap ng 1 community na konektado sa goal mo (online o local)", "Sumali at mag-introduce ng sarili ngayon", "Aktibong lumahok — mag-share ng insight o magtanong"] },
+      { theme: "Mag-alok ng Tulong", tasks: ["Tukuyin kung sino sa network mo ang puwede mong tulungan ngayon", "Mag-reach out at mag-offer ng tulong nang walang kapalit na iniisip", "Ang pagtulong ay nagbubukas ng pinto sa sarili mong tagumpay"] },
+      { theme: "Learn from Others", tasks: ["Makipag-kwentuhan sa isang tao na mas maunlad sa field mo", "Magtanong ng tunay na nagbibigay ng value: 'Ano ang sana'y alam mo noon na alam mo na ngayon?'", "Isulat ang 3 pinaka-importanteng natutunan"] },
+      { theme: "Eliminate Toxic Influence", tasks: ["Tukuyin ang isang tao o gawi na regularly kumukuha ng energy mo", "Gumawa ng plan para bawasan ang exposure dito", "Palitan ang oras na ito ng mas positibong aktibidad"] },
+      { theme: "Mastermind Meeting", tasks: ["Mag-organisa ng maliit na grupo (kahit 2-3 tao lang) na may parehong goals", "Mag-share ng progress at challenges bawat isa", "Tulungan ang isa't isa sa mga solusyon"] },
+      { theme: "Week 9 Review", tasks: ["Paano nabago ang iyong network ngayong linggo?", "Isulat ang reflection question sa journal", "Sino ang pinakamahalaga sa mastermind mo?"] }
+    ]
+  },
+  {
+    principle: "Energy at Passion",
+    title: "Pag-channel ng Lakas",
+    concept: "Ang emosyon at passion ay maaaring gamitin bilang gasolina sa trabaho — kapag na-channel sa tamang direksyon.",
+    reflection: "Saan napupunta ang pinakamalaking energy mo araw-araw — sa goal mo ba o sa iba?",
+    days: [
+      { theme: "Energy Audit", tasks: ["I-track ang energy mo bawat oras ngayon (high/medium/low)", "Kailan ka pinaka-energized? Ano ang ginagawa mo?", "I-schedule ang pinaka-importanteng gawain sa peak energy hours mo"] },
+      { theme: "Passion into Work", tasks: ["Tukuyin ang isang aspeto ng goal mo na talagang nasasabik ka", "Gawin ito ngayon, sa pinaka-masaya at engaged na estado", "Paano mo mas mapapalapit ang trabaho mo sa passion mo?"] },
+      { theme: "Energy Vampires", tasks: ["Tukuyin ang 3 bagay na kumukuha ng energy mo nang walang kapalit", "Limitahan ang isa sa mga ito ngayon ng 50%", "Palitan ang oras na natipid sa mas purposeful na aktibidad"] },
+      { theme: "Physical Energy", tasks: ["Mag-ehersisyo ngayon — kahit 15-minute walk lang", "Inumin ang sapat na tubig at kumain ng masustansya", "Ang physical energy ay nagpapalakas ng mental clarity at emotional stability"] },
+      { theme: "Emotional Fuel", tasks: ["Kapag may strong emotion (excitement, frustration) gamitin ito agad sa aksyon", "Isulat: Paano ko gagamitin ang galit o frustration bilang motivation?", "Channel the emotion — huwag hayaang lumabas nang walang resulta"] },
+      { theme: "Rest as Tool", tasks: ["Matulog nang sapat ngayon — ang pahinga ay hindi katamaran, ito ay tool", "Maglaan ng 10-minute break bawat 90 minuto ng trabaho", "Suriin: Mas produktibo ka ba kapag may pahinga o kapag walang tigil?"] },
+      { theme: "Week 10 Review", tasks: ["Mas maayos ba ang energy management mo ngayon?", "Isulat ang reflection question sa journal", "Anong bagay ang pinakamalaking energy drain mo na kailangan mong baguhin?"] }
+    ]
+  },
+  {
+    principle: "Subconscious Mind",
+    title: "Ang Kapangyarihan ng Subconscious",
+    concept: "Ang paulit-ulit na iniisip, kahit hindi sinasadya, ay tumitimo sa subconscious at nagiging gabay sa aksyon.",
+    reflection: "Anong paulit-ulit na iniisip ang gusto mong palitan?",
+    days: [
+      { theme: "Pre-Sleep Ritual", tasks: ["Bago matulog, isipin ang goal mo at ang naaasahan mong resulta", "Iwasan ang negative na balita o content 1 oras bago matulog", "Isulat ang 3 bagay na nagpapasalamat ka ngayon"] },
+      { theme: "Morning Priming", tasks: ["Sa loob ng 5 minuto pagkagising, bago hawakan ang phone:", "Isipin ang goal at ang 3 positibong bagay na maaaring mangyari ngayon", "Itakda ang mental tone para sa buong araw"] },
+      { theme: "Pattern Awareness", tasks: ["Bantayan ang mga thought pattern mo buong araw ngayon", "Ilang beses kang nag-isip ng negative? Positive? Neutral?", "Ang kamalayan sa pattern ay unang hakbang sa pagbabago nito"] },
+      { theme: "Positive Input", tasks: ["Magbasa ng 15 minuto ng inspirational o educational content", "Makinig ng podcast o audio book habang nagda-daily commute", "Piliin ang content na nagbibigay ng positibo at purposeful na mensahe"] },
+      { theme: "Subconscious Prompts", tasks: ["Bago matulog, itanong sa sarili: 'Paano ko masosolusyunan ang [problema]?'", "Hayaan ang isipan na magtrabaho habang natutulog", "Sa umaga, agad na isulat ang anumang ideya o insight na dumating"] },
+      { theme: "Environment Design", tasks: ["I-surround ang sarili mo ng mga bagay na nagpapaalala ng goal", "Alisin ang lahat ng visual distraction na nagdudulot ng negative mindset", "Ang environment ay patuloy na nagtatrain ng subconscious mo"] },
+      { theme: "Week 11 Review", tasks: ["Paano nabago ang thought patterns mo ngayong linggo?", "Isulat ang reflection question sa journal", "Anong subconscious habit ang pinaka-mahirap baguhin?"] }
+    ]
+  },
+  {
+    principle: "The Brain",
+    title: "Ang Utak Bilang Tagapag-ugnay",
+    concept: "Ang mga bagong ideya at solusyon ay madalas dumarating kapag tahimik ang isip — hindi habang puspusang nag-iisip.",
+    reflection: "Kailan ka huling nagkaroon ng magandang ideya — habang busy o habang tahimik?",
+    days: [
+      { theme: "Silence Practice", tasks: ["Maglaan ng 10-15 minuto ng katahimikan ngayon — walang phone, walang musika", "Hayaan ang isipan na mag-wander nang walang layunin", "Isulat ang anumang ideya na dumating sa tahimik na sandali"] },
+      { theme: "Nature Break", tasks: ["Lumabas at maglakad nang 15-20 minuto, preferably sa lugar may berde", "Iwanan ang phone o ilagay sa silent mode", "Pansinin ang paligid at hayaan ang isipan na mag-relax"] },
+      { theme: "Creative Problem-Solving", tasks: ["Isulat ang isang problema bago matulog", "Hayaan ang utak na magtrabaho habang natutulog", "Agad na isulat sa umaga ang anumang solusyon o insight"] },
+      { theme: "Rest Between Intense Work", tasks: ["Magtrabaho nang 90 minuto, pagkatapos ay magpahinga ng 20 minuto", "Sa pahinga: lakad, stretching, o maging tahimik — hindi social media", "Pansinin kung mas malinaw ang isip pagkatapos ng pahinga"] },
+      { theme: "Mindfulness Moment", tasks: ["Mag-practice ng 5-minute mindfulness — focus sa hininga mo", "Kapag lumayo ang isipan, dahan-dahang ibalik ang focus", "Ang mindfulness ay nagpapalakas ng concentration at creativity"] },
+      { theme: "Idea Capture System", tasks: ["Mag-set up ng sistema para ma-capture ang lahat ng ideya agad", "Gamitin ang Notes app o maliit na notebook na laging dala", "Bawat ideya — kahit malabo — ay puwedeng maging brillyante mamaya"] },
+      { theme: "Week 12 Review", tasks: ["Gaano ka ka-rest ngayong linggo?", "Isulat ang reflection question sa journal", "Anong insight ang dumating sa mga tahimik na sandali mo?"] }
+    ]
+  },
+  {
+    principle: "Sixth Sense",
+    title: "Ang Ikaanim na Pandama",
+    concept: "Ang lahat ng principles, kapag pinagsama at ginawang ugali, ay nagbubunga ng mas mabilis at matalinong pagdedesisyon — parang instinct na.",
+    reflection: "Sino ang naging ikaw matapos ang 13 linggong ito?",
+    days: [
+      { theme: "Full Review", tasks: ["Balikan ang lahat ng journal entries mula Week 1 hanggang 12", "Isulat ang 13 pinakamagandang insight na natutuhan mo", "Ikumpara ang kung sino ka ngayon sa kung sino ka sa Week 1"] },
+      { theme: "Pinaka-Mahina", tasks: ["Tukuyin ang 3 principles na pinaka-mahina para sa'yo", "Gumawa ng specific plan para palakasin ang mga ito", "Ang weakness ay opportunity — hindi katapusan"] },
+      { theme: "Trust Your Gut", tasks: ["Sa buong araw ngayon, pansinin ang mga gut feelings mo", "Kapag may desisyon: Ano ang sinasabi ng instinct mo bago mo pag-isipan?", "Isulat kung tama ba ang gut mo — ito ay kasanayan na pinauunlad"] },
+      { theme: "Personal Code", tasks: ["Gumawa ng listahan ng 10 personal principles na susundin mo simula ngayon", "Ang bawat principle ay dapat na reflection ng natutunan mo sa 13 linggo", "Isulat ito sa isang lugar na makikita mo araw-araw"] },
+      { theme: "Celebrate Progress", tasks: ["Ilista ang lahat ng nagbago sa'yo sa loob ng 13 linggo", "Ipagdiwang ang sarili mo — hindi kailangan ng perpeksyon, kailangan lang ng growth", "Ibahagi ang iyong journey sa isang taong pinagkakatiwalaan mo"] },
+      { theme: "Next 13 Weeks", tasks: ["Anong bagong level ang nais mong abutin sa susunod na 13 linggo?", "I-update ang goal card mo batay sa kung sino ka na ngayon", "Gumawa ng commitment: Uulitin ko ang program na ito sa mas mataas na antas"] },
+      { theme: "Final Day", tasks: ["Isulat ang mahabang reflection: Sino ka ngayon?", "Isulat ang liham sa sarili mo na bubukas pagkatapos ng 1 taon", "Pasalamatan ang sarili mo sa pagtatapos ng 13 linggong paglalakbay"] }
+    ]
+  }
+];
+
+const TOTAL_DAYS = WEEKS.reduce((s, w) => s + w.days.length, 0);
+const TOTAL_TASKS = WEEKS.reduce((s, w) => s + w.days.reduce((sd, d) => sd + d.tasks.length, 0), 0);
+
+let state = JSON.parse(localStorage.getItem('tgr_state') || '{}');
+let currentWeek = parseInt(localStorage.getItem('tgr_week') || '0');
+let openDay = null;
+
+function saveState() { localStorage.setItem('tgr_state', JSON.stringify(state)); }
+function saveWeek() { localStorage.setItem('tgr_week', currentWeek); }
+
+function key(w, d, t) { return `w${w}_d${d}_t${t}`; }
+function dayKey(w, d) { return `w${w}_d${d}_done`; }
+function journalKey(w, d) { return `w${w}_d${d}_journal`; }
+
+function calcStats() {
+  let daysC = 0, tasksC = 0, weeksC = 0;
+  WEEKS.forEach((w, wi) => {
+    let weekComplete = true;
+    w.days.forEach((d, di) => {
+      if (state[dayKey(wi, di)]) daysC++;
+      else weekComplete = false;
+      d.tasks.forEach((_, ti) => { if (state[key(wi, di, ti)]) tasksC++; });
+    });
+    if (weekComplete) weeksC++;
+  });
+  return { daysC, tasksC, weeksC };
+}
+
+function calcStreak() {
+  // Check consecutive days from today backwards
+  let streak = 0;
+  const today = new Date().toDateString();
+  const lastActive = state['lastActiveDate'];
+  if (lastActive) {
+    const last = new Date(lastActive);
+    const diff = Math.floor((new Date() - last) / 86400000);
+    if (diff <= 1) streak = state['streak'] || 1;
+  }
+  return streak;
+}
+
+function updateStreak() {
+  const today = new Date().toDateString();
+  const last = state['lastActiveDate'];
+  if (last === today) return;
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+  state['streak'] = last === yesterday ? (state['streak'] || 0) + 1 : 1;
+  state['lastActiveDate'] = today;
+  saveState();
+}
+
+function renderStats() {
+  const { daysC, tasksC, weeksC } = calcStats();
+  const pct = Math.round((daysC / TOTAL_DAYS) * 100);
+  document.getElementById('overallPct').textContent = pct + '%';
+  document.getElementById('overallBar').style.width = pct + '%';
+  document.getElementById('daysCompleted').textContent = daysC;
+  document.getElementById('tasksCompleted').textContent = tasksC;
+  document.getElementById('weeksCompleted').textContent = weeksC;
+  const streak = state['streak'] || 0;
+  document.getElementById('streakText').textContent = `${streak}-day streak`;
+  document.getElementById('streakSub').textContent = streak === 0 ? 'Magsimula na tayo ngayon!' : streak < 7 ? 'Magpatuloy! Kaya mo yan! 💪' : streak < 14 ? 'Grabe ang consistency mo! 🔥' : 'Ikaw na talaga! Unstoppable! 🏆';
+}
+
+function renderWeekTabs() {
+  const container = document.getElementById('weekTabs');
+  container.innerHTML = '';
+  WEEKS.forEach((w, i) => {
+    const allDone = w.days.every((_, di) => state[dayKey(i, di)]);
+    const btn = document.createElement('button');
+    btn.className = 'week-btn' + (i === currentWeek ? ' active' : '') + (allDone && i !== currentWeek ? ' done' : '');
+    btn.textContent = `W${i + 1}: ${w.principle}`;
+    btn.onclick = () => { currentWeek = i; saveWeek(); openDay = null; renderWeekTabs(); renderWeekContent(); };
+    container.appendChild(btn);
+  });
+  // scroll active into view
+  const active = container.querySelector('.active');
+  if (active) active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+function renderWeekContent() {
+  const w = WEEKS[currentWeek];
+  const container = document.getElementById('weekContent');
+  let html = `
+    <div class="week-header">
+      <div class="week-tag">Linggo ${currentWeek + 1} · Principle ${currentWeek + 1} ng 13</div>
+      <div class="week-title">${w.principle}: ${w.title}</div>
+      <div class="week-subtitle">${w.concept}</div>
+      <div class="week-reflection"><strong>💭 Reflection:</strong> ${w.reflection}</div>
+    </div>
+  `;
+  w.days.forEach((day, di) => {
+    const isDone = !!state[dayKey(currentWeek, di)];
+    const isOpen = openDay === di;
+    const checkedTasks = day.tasks.filter((_, ti) => state[key(currentWeek, di, ti)]).length;
+    const journal = state[journalKey(currentWeek, di)] || '';
+    const dayNum = di + 1;
+    const check = isDone ? '✅' : checkedTasks > 0 ? '⏳' : '○';
+
+    html += `
+      <div class="day-card${isDone ? ' completed' : ''}${isOpen ? ' open' : ''}" id="day-${di}">
+        <div class="day-header" onclick="toggleDay(${di})">
+          <div class="day-num">${dayNum}</div>
+          <div class="day-info">
+            <div class="day-label">Araw ${dayNum} · ${checkedTasks}/${day.tasks.length} tasks</div>
+            <div class="day-theme">${day.theme}</div>
+          </div>
+          <div class="day-check">${check}</div>
+          <div class="chevron">▶</div>
+        </div>
+        <div class="day-body">
+          <ul class="task-list">
+            ${day.tasks.map((task, ti) => {
+              const checked = !!state[key(currentWeek, di, ti)];
+              return `<li class="task-item">
+                <div class="task-check${checked ? ' checked' : ''}" onclick="toggleTask(${di},${ti})">${checked ? '✓' : ''}</div>
+                <div class="task-text${checked ? ' done' : ''}">${task}</div>
+              </li>`;
+            }).join('')}
+          </ul>
+          <div class="journal-label">📝 Journal / Reflection</div>
+          ${renderGoalBanner()}
+          <textarea class="journal-input" placeholder="Isulat ang iyong thoughts, insights, o reflection para sa araw na ito..." rows="3" oninput="saveJournal(${di}, this.value)">${journal}</textarea>
+          <button class="complete-btn${isDone ? ' done' : ''}" onclick="markDayDone(${di})">
+            ${isDone ? '✅ Tapos na ang araw na ito!' : '🎯 I-mark bilang Done ang Araw na Ito'}
+          </button>
+        </div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function toggleDay(di) {
+  openDay = openDay === di ? null : di;
+  renderWeekContent();
+  if (openDay !== null) {
+    setTimeout(() => {
+      document.getElementById(`day-${openDay}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+  }
+}
+
+function toggleTask(di, ti) {
+  const k = key(currentWeek, di, ti);
+  state[k] = !state[k];
+  updateStreak();
+  saveState();
+  renderWeekContent();
+  renderStats();
+}
+
+function saveJournal(di, val) {
+  state[journalKey(currentWeek, di)] = val;
+  saveState();
+}
+
+function markDayDone(di) {
+  const k = dayKey(currentWeek, di);
+  state[k] = !state[k];
+  if (state[k]) {
+    // also check all tasks
+    WEEKS[currentWeek].days[di].tasks.forEach((_, ti) => { state[key(currentWeek, di, ti)] = true; });
+    updateStreak();
+  }
+  saveState();
+  openDay = null;
+  renderWeekContent();
+  renderWeekTabs();
+  renderStats();
+}
+
+function confirmReset() {
+  if (confirm('I-reset ang lahat ng data kasama ang goal mo? Hindi na ito maibabalik.')) {
+    localStorage.removeItem('tgr_state');
+    localStorage.removeItem('tgr_week');
+    localStorage.removeItem('tgr_goal');
+    state = {};
+    currentWeek = 0;
+    openDay = null;
+    document.getElementById('gGoal').value = '';
+    document.getElementById('gDate').value = '';
+    document.getElementById('gWhy').value = '';
+    document.getElementById('gAffirm').value = '';
+    document.getElementById('goalScreen').style.display = 'block';
+    document.getElementById('goalPill').style.display = 'none';
+    renderWeekTabs();
+    renderWeekContent();
+    renderStats();
+  }
+}
+
+function getGoal() { return JSON.parse(localStorage.getItem('tgr_goal') || 'null'); }
+function saveGoal() {
+  const goal = document.getElementById('gGoal').value.trim();
+  const date = document.getElementById('gDate').value.trim();
+  const why  = document.getElementById('gWhy').value.trim();
+  const affirm = document.getElementById('gAffirm').value.trim();
+  if (!goal) { alert('Isulat muna ang iyong goal.'); return; }
+  localStorage.setItem('tgr_goal', JSON.stringify({ goal, date, why, affirm }));
+  document.getElementById('goalScreen').style.display = 'none';
+  updateGoalPill();
+  renderWeekContent();
+}
+function editGoal() {
+  const g = getGoal();
+  if (g) {
+    document.getElementById('gGoal').value = g.goal || '';
+    document.getElementById('gDate').value = g.date || '';
+    document.getElementById('gWhy').value = g.why || '';
+    document.getElementById('gAffirm').value = g.affirm || '';
+  }
+  document.getElementById('goalScreen').style.display = 'block';
+}
+function updateGoalPill() {
+  const g = getGoal();
+  const pill = document.getElementById('goalPill');
+  const pillText = document.getElementById('goalPillText');
+  if (g) {
+    pill.style.display = 'flex';
+    pillText.textContent = g.goal;
+  } else {
+    pill.style.display = 'none';
+  }
+}
+function renderGoalBanner() {
+  const g = getGoal();
+  if (!g) return '';
+  return `<div class="goal-banner">
+    <div class="goal-banner-title">🎯 Ang Iyong Goal — Alalahanin Mo Ito</div>
+    <div class="goal-banner-row"><strong class="goal-banner-text">${g.goal}</strong></div>
+    ${g.date ? `<div class="goal-banner-row"><span>📅 Target: </span><span style="color:var(--text)">${g.date}</span></div>` : ''}
+    ${g.why ? `<div class="goal-banner-row"><span>❤️ Bakit: </span><span style="color:var(--text)">${g.why}</span></div>` : ''}
+    ${g.affirm ? `<div class="goal-banner-row" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(244,193,79,0.15)"><span style="color:var(--gold);font-style:italic">"${g.affirm}"</span></div>` : ''}
+  </div>`;
+}
+
+// INIT
+const savedGoal = getGoal();
+if (savedGoal) {
+  document.getElementById('goalScreen').style.display = 'none';
+  updateGoalPill();
+} else {
+  document.getElementById('goalScreen').style.display = 'block';
+}
+// also update confirmReset to clear goal — done above
+
+// Apply saved theme
+const savedTheme = localStorage.getItem('tgr_theme');
+if (savedTheme === 'light') {
+  document.documentElement.classList.add('light');
+  document.getElementById('themeToggle').textContent = '☀️';
+  document.getElementById('themeToggleGoal').textContent = '☀️';
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f5f4ef');
+}
+
+updateStreak();
+renderStats();
+renderWeekTabs();
+renderWeekContent();
+
+// Auto-scroll to current week tab
+setTimeout(() => {
+  document.querySelector('.week-btn.active')?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}, 200);
+
+// ─── SERVICE WORKER REGISTRATION ─────────────────────────────
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(err => console.log('SW error:', err));
+  });
+}
+
+</script>
+</body>
+</html>
